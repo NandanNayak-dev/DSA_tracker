@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>DSA Sheet — your interview prep workspace</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <button class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close navigation"></button>
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="DSA Sheet home">
+          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <span class="brand-copy"><strong>DSA Sheet</strong><small>PREP WORKSPACE</small></span>
+        </a>
+
+        <nav class="side-nav" aria-label="Main navigation">
+          <span class="nav-caption">WORKSPACE</span>
+          <button class="nav-link is-active" data-view="dashboard" type="button">
+            <span class="nav-icon" aria-hidden="true">▦</span> Overview
+          </button>
+          <button class="nav-link" data-view="problems" type="button">
+            <span class="nav-icon" aria-hidden="true">☷</span> All problems
+            <span class="nav-count" id="navProblemCount">0</span>
+          </button>
+          <button class="nav-link" data-view="activity" type="button">
+            <span class="nav-icon" aria-hidden="true">▤</span> Activity
+          </button>
+          <div class="category-nav-heading">
+            <span class="nav-caption">TOPICS</span>
+            <span class="topic-total" id="topicTotal">0</span>
+          </div>
+          <div class="category-nav" id="categoryNav"></div>
+        </nav>
+
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="sidebarToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+          </button>
+          <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-separator">/</span><strong id="breadcrumbCurrent">Overview</strong></div>
+          <div class="topbar-actions">
+            <label class="global-search">
+              <span aria-hidden="true">⌕</span>
+              <input id="globalSearch" type="search" placeholder="Search problems..." autocomplete="off" aria-label="Search problems">
+            </label>
+            <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Toggle color theme">
+              <span id="themeIcon" aria-hidden="true">☾</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="view-section" id="dashboardView">
+            <div class="page-heading dashboard-heading">
+              <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR PREPARATION, AT A GLANCE</p>
+                <h1>Welcome back, coder<span class="hero-period">.</span></h1>
+                <p class="heading-copy">A clear view of your practice—and the next problem to solve.</p>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <span class="hero-orbit orbit-one"></span><span class="hero-orbit orbit-two"></span>
+                <div class="hero-code-card">
+                  <span class="hero-code-label"><i></i> READY WHEN YOU ARE</span>
+                  <code><span>01</span> solve(problem);</code>
+                  <div class="hero-card-footer"><span>Progress saved locally</span><b>↗</b></div>
+                </div>
+              </div>
+              <button class="primary-button" id="continueButton" type="button"><span aria-hidden="true">→</span> Continue solving</button>
+            </div>
+
+            <section class="summary-grid" aria-label="Problem statistics">
+              <article class="summary-card total-card">
+                <div class="summary-card-top"><span>Total problems</span><span class="summary-icon total-icon" aria-hidden="true">▤</span></div>
+                <strong id="totalCount">0</strong>
+                <small>Across your DSA sheet</small>
+                <span class="card-accent"></span>
+              </article>
+              <article class="summary-card solved-card">
+                <div class="summary-card-top"><span>Solved</span><span class="summary-icon solved-icon" aria-hidden="true">✓</span></div>
+                <strong id="solvedCount">0</strong>
+                <small>Problems completed</small>
+                <span class="card-accent"></span>
+              </article>
+              <article class="summary-card pending-card">
+                <div class="summary-card-top"><span>In progress</span><span class="summary-icon pending-icon" aria-hidden="true">◷</span></div>
+                <strong id="pendingCount">0</strong>
+                <small>Still to be solved</small>
+                <span class="card-accent"></span>
+              </article>
+              <article class="summary-card completion-card">
+                <div class="summary-card-top"><span>Completion</span><span class="summary-icon completion-icon" aria-hidden="true">↗</span></div>
+                <strong id="completionCount">0%</strong>
+                <small>Overall sheet progress</small>
+                <span class="card-accent"></span>
+              </article>
+            </section>
+
+            <section class="dashboard-grid">
+              <article class="panel progress-panel">
+                <div class="panel-heading">
+                  <div><p class="eyebrow">KEEP YOUR MOMENTUM</p><h2>Overall progress</h2></div>
+                  <span class="panel-menu" aria-hidden="true">···</span>
+                </div>
+                <div class="progress-content">
+                  <div class="progress-ring" id="progressRing" role="img" aria-label="0% completed">
+                    <div class="progress-ring-inner"><strong id="ringPercentage">0%</strong><span>completed</span></div>
+                  </div>
+                  <div class="progress-details">
+                    <p>Every solved problem adds up. Keep showing up and your progress will follow.</p>
+                    <div class="progress-legend">
+                      <span><i class="legend-dot solved-dot"></i>Solved <strong id="legendSolved">0</strong></span>
+                      <span><i class="legend-dot pending-dot"></i>Remaining <strong id="legendPending">0</strong></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="source-note" id="sourceNote"></div>
+              </article>
+
+            </section>
+
+          </section>
+
+          <section class="view-section is-hidden" id="activityView">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">DAILY CONSISTENCY</p>
+                <h1>Activity</h1>
+                <p class="heading-copy">Problems solved per day over the past year.</p>
+              </div>
+              <div class="activity-stats" id="activityStats"></div>
+            </div>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Submission / Solve Activity</h2>
+                  <p>Each square represents one day.</p>
+                </div>
+                <div class="activity-legend">
+                  <span>Less</span>
+                  <span class="activity-cell level-0"></span>
+                  <span class="activity-cell level-1"></span>
+                  <span class="activity-cell level-2"></span>
+                  <span class="activity-cell level-3"></span>
+                  <span class="activity-cell level-4"></span>
+                  <span>More</span>
+                </div>
+              </div>
+              <div class="activity-grid-wrap">
+                <div class="activity-grid" id="activityGrid" role="grid" aria-label="Daily activity heatmap"></div>
+              </div>
+            </section>
+          </section>
+
+          <section class="view-section is-hidden" id="problemsView">
+            <div class="page-heading problems-heading">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR COMPLETE PRACTICE LIST</p>
+                <h1>All problems <span class="heading-count" id="headingProblemCount">0</span></h1>
+                <p class="heading-copy">Find a challenge, solve it, and track your progress.</p>
+              </div>
+            </div>
+
+            <section class="panel problem-panel">
+              <div class="problem-toolbar">
+                <div class="toolbar-title"><h2>Problem library</h2><span id="resultCount">0 problems</span></div>
+                <div class="filter-row">
+                  <label class="filter-select"><span class="sr-only">Filter by topic</span>
+                    <select id="categoryFilter"><option value="">All topics</option></select>
+                    <span class="select-chevron" aria-hidden="true">⌄</span>
+                  </label>
+                  <label class="filter-select"><span class="sr-only">Filter by difficulty</span>
+                    <select id="difficultyFilter">
+                      <option value="">All difficulties</option><option>Easy</option><option>Medium</option><option>Hard</option>
+                    </select><span class="select-chevron" aria-hidden="true">⌄</span>
+                  </label>
+                  <label class="filter-select"><span class="sr-only">Filter by platform</span>
+                    <select id="platformFilter"><option value="">All platforms</option></select>
+                    <span class="select-chevron" aria-hidden="true">⌄</span>
+                  </label>
+                  <label class="solved-filter"><input id="solvedFilter" type="checkbox"><span>Show solved only</span></label>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="problem-table">
+                  <thead><tr><th class="status-column">STATUS</th><th>PROBLEM</th><th>TOPIC</th><th>DIFFICULTY</th><th class="link-column">LINK</th></tr></thead>
+                  <tbody id="problemRows"></tbody>
+                </table>
+                <div class="empty-state is-hidden" id="emptyState">
+                  <span aria-hidden="true">⌕</span><h3>No problems found</h3><p>Try changing your search or filters.</p>
+                  <button class="text-button" id="clearFilters" type="button">Clear filters</button>
+                </div>
+              </div>
+              <div class="pagination">
+                <span id="pageSummary">Showing 0 of 0</span>
+                <div class="pagination-actions">
+                  <button class="page-button" id="previousPage" type="button" aria-label="Previous page">←</button>
+                  <span id="pageIndicator">1 / 1</span>
+                  <button class="page-button" id="nextPage" type="button" aria-label="Next page">→</button>
+                </div>
+              </div>
+            </section>
+            <p class="dataset-disclaimer">Problem names and topics are derived from the source URLs where possible. Original difficulty, platform, and links are retained.</p>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
