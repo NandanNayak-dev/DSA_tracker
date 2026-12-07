@@ -1,3 +1,701 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>DSA Sheet — your interview prep workspace</title>
+    <style>
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --text: #111111;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121212;
+  --text: #eeeeee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Layout */
+.app-shell {
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  z-index: 20;
+  inset: 0 auto 0 0;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  border-right: 1px solid;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: bold;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.side-nav {
+  flex: 1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.category-nav-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.nav-link,
+.category-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+}
+
+.nav-link.is-active,
+.category-link.is-active {
+  font-weight: bold;
+}
+
+.category-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-bottom {
+  padding: 12px 16px;
+  border-top: 1px solid;
+}
+
+.sidebar-note {
+  margin-bottom: 10px;
+}
+
+.sidebar-note strong {
+  display: block;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar-user small {
+  display: block;
+}
+
+.user-menu {
+  margin-left: auto;
+}
+
+/* Main Content */
+.main-content {
+  margin-left: 240px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 24px;
+  border-bottom: 1px solid;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.global-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-content {
+  padding: 24px;
+  max-width: 1200px;
+  width: 100%;
+}
+
+/* Headings */
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid;
+}
+
+.page-heading h1 {
+  margin: 0 0 4px;
+}
+
+.eyebrow,
+.heading-copy {
+  margin: 0 0 4px;
+}
+
+.hero-art,
+.card-accent {
+  display: none;
+}
+
+/* Summary Cards */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  border: 1px solid;
+  padding: 14px;
+}
+
+.summary-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.summary-card strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* Dashboard Panels */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.panel {
+  border: 1px solid;
+  padding: 16px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid;
+}
+
+.panel-head h2 {
+  margin: 0;
+}
+
+.panel-head p {
+  margin: 2px 0 0;
+}
+
+.progress-bar-track,
+.platform-bar,
+.topic-progress-track {
+  width: 100%;
+  height: 8px;
+  border: 1px solid;
+  overflow: hidden;
+}
+
+.progress-bar-fill,
+.platform-bar-fill,
+.topic-progress-fill {
+  height: 100%;
+  border-bottom: 8px solid;
+}
+
+.platform-row {
+  display: grid;
+  grid-template-columns: 1fr auto 80px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid;
+}
+
+.platform-row:last-child {
+  border-bottom: 0;
+}
+
+/* Topic Grid */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.topic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid;
+  padding: 12px;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.topic-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.topic-card-top strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topic-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+/* Problems Table & Filters */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.problem-panel {
+  border: 1px solid;
+  overflow-x: auto;
+}
+
+.problem-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.problem-table th,
+.problem-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid;
+  vertical-align: middle;
+}
+
+.category-pill,
+.difficulty-badge {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Activity Heatmap */
+.activity-stats {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.activity-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.activity-grid-wrap {
+  overflow-x: auto;
+  padding: 4px 0;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-rows: repeat(7, 13px);
+  grid-auto-flow: column;
+  grid-auto-columns: 13px;
+  gap: 3px;
+  width: max-content;
+}
+
+.activity-cell {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 1px solid rgba(27, 31, 35, 0.08);
+}
+
+.activity-cell.level-0 { background: #ebedf0; }
+.activity-cell.level-1 { background: #9be9a8; }
+.activity-cell.level-2 { background: #40c463; }
+.activity-cell.level-3 { background: #30a14e; }
+.activity-cell.level-4 { background: #216e39; }
+
+:root[data-theme="dark"] .activity-cell {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+:root[data-theme="dark"] .activity-cell.level-0 { background: #161b22; }
+:root[data-theme="dark"] .activity-cell.level-1 { background: #0e4429; }
+:root[data-theme="dark"] .activity-cell.level-2 { background: #006d32; }
+:root[data-theme="dark"] .activity-cell.level-3 { background: #26a641; }
+:root[data-theme="dark"] .activity-cell.level-4 { background: #39d353; }
+
+/* Utilities & States */
+.is-hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  padding: 10px 14px;
+  border: 1px solid;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.toast.is-visible {
+  opacity: 1;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop.is-visible {
+    display: block;
+    position: fixed;
+    z-index: 19;
+    inset: 0;
+    border: 0;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .mobile-menu {
+    display: inline-block;
+  }
+
+  .global-search kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-content {
+    padding: 14px;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <button class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close navigation"></button>
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="DSA Sheet home">
+          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <span class="brand-copy"><strong>DSA Sheet</strong><small>PREP WORKSPACE</small></span>
+        </a>
+
+        <nav class="side-nav" aria-label="Main navigation">
+          <span class="nav-caption">WORKSPACE</span>
+          <button class="nav-link is-active" data-view="dashboard" type="button">
+            <span class="nav-icon" aria-hidden="true">▦</span> Overview
+          </button>
+          <button class="nav-link" data-view="problems" type="button">
+            <span class="nav-icon" aria-hidden="true">☷</span> All problems
+            <span class="nav-count" id="navProblemCount">0</span>
+          </button>
+          <button class="nav-link" data-view="activity" type="button">
+            <span class="nav-icon" aria-hidden="true">▤</span> Activity
+          </button>
+          <div class="category-nav-heading">
+            <span class="nav-caption">TOPICS</span>
+            <span class="topic-total" id="topicTotal">0</span>
+          </div>
+          <div class="category-nav" id="categoryNav"></div>
+        </nav>
+
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="sidebarToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+          </button>
+          <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-separator">/</span><strong id="breadcrumbCurrent">Overview</strong></div>
+          <div class="topbar-actions">
+            <label class="global-search">
+              <span aria-hidden="true">⌕</span>
+              <input id="globalSearch" type="search" placeholder="Search problems..." autocomplete="off" aria-label="Search problems">
+            </label>
+            <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Toggle color theme">
+              <span id="themeIcon" aria-hidden="true">☾</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="view-section" id="dashboardView">
+            <div class="page-heading dashboard-heading">
+              <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR PREPARATION, AT A GLANCE</p>
+                <h1>Welcome back, coder<span class="hero-period">.</span></h1>
+                <p class="heading-copy">A clear view of your practice—and the next problem to solve.</p>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <span class="hero-orbit orbit-one"></span><span class="hero-orbit orbit-two"></span>
+                <div class="hero-code-card">
+                  <span class="hero-code-label"><i></i> READY WHEN YOU ARE</span>
+                  <code><span>01</span> solve(problem);</code>
+                  <div class="hero-card-footer"><span>Progress saved locally</span><b>↗</b></div>
+                </div>
+              </div>
+              <button class="primary-button" id="continueButton" type="button"><span aria-hidden="true">→</span> Continue solving</button>
+            </div>
+
+            <section class="summary-grid" aria-label="Problem statistics">
+              <article class="summary-card total-card">
+                <div class="summary-card-top"><span>Total problems</span><span class="summary-icon total-icon" aria-hidden="true">▤</span></div>
+                <strong id="totalCount">0</strong>
+                <small>Across your DSA sheet</small>
+                <span class="card-accent"></span>
+              </article>
+              <article class="summary-card solved-card">
+                <div class="summary-card-top"><span>Solved</span><span class="summary-icon solved-icon" aria-hidden="true">✓</span></div>
+                <strong id="solvedCount">0</strong>
+                <small>Problems completed</small>
+                <span class="card-accent"></span>
+              </article>
+              <article class="summary-card pending-card">
+                <div class="summary-card-top"><span>In progress</span><span class="summary-icon pending-icon" aria-hidden="true">◷</span></div>
+                <strong id="pendingCount">0</strong>
+                <small>Still to be solved</small>
+                <span class="card-accent"></span>
+              </article>
+              <article class="summary-card completion-card">
+                <div class="summary-card-top"><span>Completion</span><span class="summary-icon completion-icon" aria-hidden="true">↗</span></div>
+                <strong id="completionCount">0%</strong>
+                <small>Overall sheet progress</small>
+                <span class="card-accent"></span>
+              </article>
+            </section>
+
+            <section class="dashboard-grid">
+              <article class="panel progress-panel">
+                <div class="panel-heading">
+                  <div><p class="eyebrow">KEEP YOUR MOMENTUM</p><h2>Overall progress</h2></div>
+                  <span class="panel-menu" aria-hidden="true">···</span>
+                </div>
+                <div class="progress-content">
+                  <div class="progress-ring" id="progressRing" role="img" aria-label="0% completed">
+                    <div class="progress-ring-inner"><strong id="ringPercentage">0%</strong><span>completed</span></div>
+                  </div>
+                  <div class="progress-details">
+                    <p>Every solved problem adds up. Keep showing up and your progress will follow.</p>
+                    <div class="progress-legend">
+                      <span><i class="legend-dot solved-dot"></i>Solved <strong id="legendSolved">0</strong></span>
+                      <span><i class="legend-dot pending-dot"></i>Remaining <strong id="legendPending">0</strong></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="source-note" id="sourceNote"></div>
+              </article>
+
+            </section>
+
+          </section>
+
+          <section class="view-section is-hidden" id="activityView">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">DAILY CONSISTENCY</p>
+                <h1>Activity</h1>
+                <p class="heading-copy">Problems solved per day over the past year.</p>
+              </div>
+              <div class="activity-stats" id="activityStats"></div>
+            </div>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Submission / Solve Activity</h2>
+                  <p>Each square represents one day.</p>
+                </div>
+                <div class="activity-legend">
+                  <span>Less</span>
+                  <span class="activity-cell level-0"></span>
+                  <span class="activity-cell level-1"></span>
+                  <span class="activity-cell level-2"></span>
+                  <span class="activity-cell level-3"></span>
+                  <span class="activity-cell level-4"></span>
+                  <span>More</span>
+                </div>
+              </div>
+              <div class="activity-grid-wrap">
+                <div class="activity-grid" id="activityGrid" role="grid" aria-label="Daily activity heatmap"></div>
+              </div>
+            </section>
+          </section>
+
+          <section class="view-section is-hidden" id="problemsView">
+            <div class="page-heading problems-heading">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR COMPLETE PRACTICE LIST</p>
+                <h1>All problems <span class="heading-count" id="headingProblemCount">0</span></h1>
+                <p class="heading-copy">Find a challenge, solve it, and track your progress.</p>
+              </div>
+            </div>
+
+            <section class="panel problem-panel">
+              <div class="problem-toolbar">
+                <div class="toolbar-title"><h2>Problem library</h2><span id="resultCount">0 problems</span></div>
+                <div class="filter-row">
+                  <label class="filter-select"><span class="sr-only">Filter by topic</span>
+                    <select id="categoryFilter"><option value="">All topics</option></select>
+                    <span class="select-chevron" aria-hidden="true">⌄</span>
+                  </label>
+                  <label class="filter-select"><span class="sr-only">Filter by difficulty</span>
+                    <select id="difficultyFilter">
+                      <option value="">All difficulties</option><option>Easy</option><option>Medium</option><option>Hard</option>
+                    </select><span class="select-chevron" aria-hidden="true">⌄</span>
+                  </label>
+                  <label class="filter-select"><span class="sr-only">Filter by platform</span>
+                    <select id="platformFilter"><option value="">All platforms</option></select>
+                    <span class="select-chevron" aria-hidden="true">⌄</span>
+                  </label>
+                  <label class="solved-filter"><input id="solvedFilter" type="checkbox"><span>Show solved only</span></label>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="problem-table">
+                  <thead><tr><th class="status-column">STATUS</th><th>PROBLEM</th><th>TOPIC</th><th>DIFFICULTY</th><th class="link-column">LINK</th></tr></thead>
+                  <tbody id="problemRows"></tbody>
+                </table>
+                <div class="empty-state is-hidden" id="emptyState">
+                  <span aria-hidden="true">⌕</span><h3>No problems found</h3><p>Try changing your search or filters.</p>
+                  <button class="text-button" id="clearFilters" type="button">Clear filters</button>
+                </div>
+              </div>
+              <div class="pagination">
+                <span id="pageSummary">Showing 0 of 0</span>
+                <div class="pagination-actions">
+                  <button class="page-button" id="previousPage" type="button" aria-label="Previous page">←</button>
+                  <span id="pageIndicator">1 / 1</span>
+                  <button class="page-button" id="nextPage" type="button" aria-label="Next page">→</button>
+                </div>
+              </div>
+            </section>
+            <p class="dataset-disclaimer">Problem names and topics are derived from the source URLs where possible. Original difficulty, platform, and links are retained.</p>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
 const PROBLEMS = Object.freeze([
   {
     "sourceRow": 1,
@@ -11023,3 +11721,514 @@ const SOURCE_STATS = Object.freeze({
   "repeatedLinks": 71,
   "uniqueUrls": 1149
 });
+
+</script>
+    <script>
+(function () {
+  "use strict";
+
+  const PROGRESS_KEY = "dsa-sheet-progress-v1";
+  const THEME_KEY = "dsa-sheet-theme-v1";
+  const PAGE_SIZE = 30;
+  const CATEGORY_GLYPHS = {
+    "Arrays": "▦",
+    "Strings": "T",
+    "Searching": "⌕",
+    "Sorting": "⇅",
+    "Binary Search": "⌖",
+    "Two Pointers": "↔",
+    "Sliding Window": "▣",
+    "Linked Lists": "↗",
+    "Stacks & Queues": "▤",
+    "Trees": "♧",
+    "Graphs": "⌘",
+    "Greedy": "◆",
+    "Dynamic Programming": "◫",
+    "Bit Manipulation": "01",
+    "Mathematics": "∑",
+    "Hashing": "#",
+    "Heaps": "△",
+    "Intervals": "↔",
+    "Prefix Sum": "∑",
+    "Backtracking": "↶",
+    "Tries": "⌕",
+    "Matrices": "▦",
+    "Other / Unclassified": "···"
+  };
+  const PLATFORM_MARKS = {
+    "LeetCode": "LC",
+    "GeeksforGeeks": "GfG",
+    "CodeChef": "CC",
+    "Codeforces": "CF",
+    "HackerRank": "HR",
+    "Code360": "360",
+    "AtCoder": "At",
+    "CSES": "CS",
+    "SPOJ": "S"
+  };
+  const REQUIRED_PLATFORMS = ["LeetCode", "GeeksforGeeks", "CodeChef", "Codeforces", "HackerRank", "Code360"];
+  const categories = [...new Set(PROBLEMS.map((problem) => problem.category))];
+  const countsByCategory = new Map();
+  const countsByPlatform = new Map();
+  const problemsByUrl = new Map();
+  const state = {
+    view: "dashboard",
+    query: "",
+    category: "",
+    difficulty: "",
+    platform: "",
+    solvedOnly: false,
+    page: 1
+  };
+  let solved = new Set();
+  let toastTimer;
+
+  PROBLEMS.forEach((problem) => {
+    countsByCategory.set(problem.category, (countsByCategory.get(problem.category) || 0) + 1);
+    countsByPlatform.set(problem.platform, (countsByPlatform.get(problem.platform) || 0) + 1);
+    problemsByUrl.set(problem.url, (problemsByUrl.get(problem.url) || 0) + 1);
+  });
+
+  const elements = {
+    categoryNav: document.getElementById("categoryNav"),
+    categoryFilter: document.getElementById("categoryFilter"),
+    difficultyFilter: document.getElementById("difficultyFilter"),
+    platformFilter: document.getElementById("platformFilter"),
+    solvedFilter: document.getElementById("solvedFilter"),
+    globalSearch: document.getElementById("globalSearch"),
+    problemRows: document.getElementById("problemRows"),
+    emptyState: document.getElementById("emptyState"),
+    pageSummary: document.getElementById("pageSummary"),
+    pageIndicator: document.getElementById("pageIndicator"),
+    previousPage: document.getElementById("previousPage"),
+    nextPage: document.getElementById("nextPage"),
+    breadcrumbCurrent: document.getElementById("breadcrumbCurrent"),
+    dashboardView: document.getElementById("dashboardView"),
+    problemsView: document.getElementById("problemsView"),
+    activityView: document.getElementById("activityView"),
+    sidebar: document.getElementById("sidebar"),
+    sidebarBackdrop: document.getElementById("sidebarBackdrop"),
+    sidebarToggle: document.getElementById("sidebarToggle"),
+    toast: document.getElementById("toast")
+  };
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "\"": "&quot;",
+      "'": "&#39;"
+    })[character]);
+  }
+
+  function showToast(message) {
+    elements.toast.textContent = message;
+    elements.toast.classList.add("is-visible");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => elements.toast.classList.remove("is-visible"), 3600);
+  }
+
+  function readStoredValue(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (error) {
+      showToast("Browser storage is unavailable. Changes may not persist after closing this page.");
+      return null;
+    }
+  }
+
+  function writeStoredValue(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+      return true;
+    } catch (error) {
+      showToast("Could not save your changes. Check your browser storage settings.");
+      return false;
+    }
+  }
+
+  function loadProgress() {
+    const stored = readStoredValue(PROGRESS_KEY);
+    if (!stored) return;
+    try {
+      const savedRows = JSON.parse(stored);
+      if (!Array.isArray(savedRows)) throw new TypeError("Saved progress must be an array.");
+      const validRows = new Set(PROBLEMS.map((problem) => problem.sourceRow));
+      solved = new Set(savedRows.filter((row) => Number.isInteger(row) && validRows.has(row)));
+    } catch (error) {
+      solved = new Set();
+      showToast("Saved progress could not be read. Your current progress will start fresh.");
+    }
+  }
+
+  function platformMark(platform) {
+    return `<span class="platform-mark" data-platform="${escapeHtml(platform)}" aria-hidden="true">${escapeHtml(PLATFORM_MARKS[platform] || platform.slice(0, 2))}</span>`;
+  }
+
+  function setTheme(theme, save) {
+    document.documentElement.dataset.theme = theme;
+    const dark = theme === "dark";
+    document.getElementById("themeIcon").textContent = dark ? "☀" : "☾";
+    document.getElementById("themeToggle").setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    if (save) writeStoredValue(THEME_KEY, theme);
+  }
+
+  function loadTheme() {
+    const savedTheme = readStoredValue(THEME_KEY);
+    if (savedTheme === "light" || savedTheme === "dark") {
+      setTheme(savedTheme, false);
+      return;
+    }
+    setTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light", false);
+  }
+
+  function renderCategoryNavigation() {
+    const ordered = [...categories].sort((a, b) => (countsByCategory.get(b) - countsByCategory.get(a)) || a.localeCompare(b));
+    elements.categoryNav.innerHTML = ordered.map((category) => `
+      <button class="nav-link category-link" data-category="${escapeHtml(category)}" type="button">
+        <span class="nav-icon" aria-hidden="true">${escapeHtml(CATEGORY_GLYPHS[category] || "·")}</span>
+        <span>${escapeHtml(category)}</span>
+        <span class="nav-count">${countsByCategory.get(category)}</span>
+      </button>`).join("");
+    document.getElementById("topicTotal").textContent = String(ordered.length);
+    document.getElementById("navProblemCount").textContent = String(PROBLEMS.length);
+    elements.categoryFilter.innerHTML = `<option value="">All topics</option>${ordered.map((category) =>
+      `<option value="${escapeHtml(category)}">${escapeHtml(category)} (${countsByCategory.get(category)})</option>`
+    ).join("")}`;
+  }
+
+  function renderPlatformFilters() {
+    const available = [...countsByPlatform.keys()].sort((a, b) => a.localeCompare(b));
+    const platformOptions = [...new Set([...REQUIRED_PLATFORMS, ...available])];
+    elements.platformFilter.innerHTML = `<option value="">All platforms</option>${platformOptions.map((platform) => {
+      const count = countsByPlatform.get(platform) || 0;
+      return `<option value="${escapeHtml(platform)}">${escapeHtml(platform)} (${count})</option>`;
+    }).join("")}`;
+  }
+
+  function currentProblems() {
+    const query = state.query.trim().toLocaleLowerCase();
+    return PROBLEMS.filter((problem) => {
+      if (state.category && problem.category !== state.category) return false;
+      if (state.difficulty && problem.difficulty !== state.difficulty) return false;
+      if (state.platform && problem.platform !== state.platform) return false;
+      if (state.solvedOnly && !solved.has(problem.sourceRow)) return false;
+      if (!query) return true;
+      const searchText = `${problem.title} ${problem.category} ${problem.platform} ${problem.sourceRow}`.toLocaleLowerCase();
+      return searchText.includes(query);
+    });
+  }
+
+  function renderProblemRows() {
+    const matching = currentProblems();
+    const pageCount = Math.max(1, Math.ceil(matching.length / PAGE_SIZE));
+    state.page = Math.min(state.page, pageCount);
+    const start = (state.page - 1) * PAGE_SIZE;
+    const pageProblems = matching.slice(start, start + PAGE_SIZE);
+    elements.problemRows.innerHTML = pageProblems.map((problem) => {
+      const isSolved = solved.has(problem.sourceRow);
+      const repeatCount = problemsByUrl.get(problem.url) || 1;
+      const repeated = repeatCount > 1
+        ? `<span class="duplicate-note" title="This URL appears ${repeatCount} times in the source">×${repeatCount} in source</span>`
+        : "";
+      const titleNote = problem.titleAvailable ? "" : `<span class="title-note">Title unavailable in source</span>`;
+      const difficulty = problem.difficulty.toLowerCase();
+      return `<tr class="${isSolved ? "is-solved" : ""}">
+        <td class="status-cell" data-label="Status"><input class="problem-checkbox" type="checkbox" data-row="${problem.sourceRow}" aria-label="Mark ${escapeHtml(problem.title)} as solved" ${isSolved ? "checked" : ""}></td>
+        <td class="problem-name-cell" data-label="Problem">
+          <a class="problem-title-link" href="${escapeHtml(problem.url)}" target="_blank" rel="noopener noreferrer"><span class="source-row-number">#${problem.sourceRow}</span> ${escapeHtml(problem.title)}</a>${repeated}${titleNote}
+        </td>
+        <td class="topic-cell" data-label="Topic"><span class="category-pill" title="${escapeHtml(problem.category)}">${escapeHtml(problem.category)}</span></td>
+        <td class="difficulty-cell" data-label="Difficulty"><span class="difficulty-badge ${difficulty}">${escapeHtml(problem.difficulty)}</span></td>
+        <td class="link-table-cell" data-label="Link"><a class="external-link" href="${escapeHtml(problem.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(problem.title)} on ${escapeHtml(problem.platform)}">↗</a></td>
+      </tr>`;
+    }).join("");
+
+    elements.emptyState.classList.toggle("is-hidden", matching.length !== 0);
+    document.querySelector(".problem-table").classList.toggle("is-hidden", matching.length === 0);
+    document.getElementById("resultCount").textContent = `${matching.length.toLocaleString()} ${matching.length === 1 ? "problem" : "problems"}`;
+    document.getElementById("headingProblemCount").textContent = matching.length.toLocaleString();
+    elements.pageSummary.textContent = matching.length
+      ? `Showing ${start + 1}–${Math.min(start + PAGE_SIZE, matching.length)} of ${matching.length.toLocaleString()}`
+      : "Showing 0 of 0";
+    elements.pageIndicator.textContent = `${state.page} / ${pageCount}`;
+    elements.previousPage.disabled = state.page <= 1;
+    elements.nextPage.disabled = state.page >= pageCount;
+  }
+
+  function renderPlatformSummary() {
+    const sourcePlatforms = [...countsByPlatform.keys()].sort((a, b) => a.localeCompare(b));
+    const platforms = [...new Set([...REQUIRED_PLATFORMS, ...sourcePlatforms])];
+    const maxCount = Math.max(...platforms.map((platform) => countsByPlatform.get(platform) || 0), 1);
+    document.getElementById("platformTotal").textContent = String(countsByPlatform.size);
+    document.getElementById("platformSummary").innerHTML = platforms.map((platform) => {
+      const count = countsByPlatform.get(platform) || 0;
+      const sourceMissing = count === 0 ? ` title="No problems from ${escapeHtml(platform)} are included in the source"` : "";
+      return `<div class="platform-row"${sourceMissing}>${platformMark(platform)}<span class="platform-name">${escapeHtml(platform)}</span><span class="platform-count">${count.toLocaleString()}</span><span class="platform-bar" aria-hidden="true"><i style="width:${Math.round(count / maxCount * 100)}%"></i></span></div>`;
+    }).join("");
+  }
+
+  function renderTopicProgress() {
+    const ordered = [...categories].sort((a, b) => (countsByCategory.get(b) - countsByCategory.get(a)) || a.localeCompare(b));
+    document.getElementById("topicProgress").innerHTML = ordered.slice(0, 6).map((category) => {
+      const total = countsByCategory.get(category);
+      const done = PROBLEMS.reduce((count, problem) => count + (problem.category === category && solved.has(problem.sourceRow) ? 1 : 0), 0);
+      const percentage = total ? Math.round(done / total * 100) : 0;
+      return `<button class="topic-progress-card" data-category="${escapeHtml(category)}" type="button" aria-label="View ${escapeHtml(category)} problems, ${done} of ${total} solved">
+        <span class="topic-card-top"><strong>${escapeHtml(category)}</strong><span>${total}</span></span>
+        <span class="topic-progress-track"><i style="width:${percentage}%"></i></span>
+        <span class="topic-card-bottom"><span>${done} solved</span><strong>${percentage}%</strong></span>
+      </button>`;
+    }).join("");
+  }
+
+  function renderDashboard() {
+    const total = PROBLEMS.length;
+    const solvedCount = solved.size;
+    const pending = total - solvedCount;
+    const percentage = total ? Math.round(solvedCount / total * 100) : 0;
+    document.getElementById("totalCount").textContent = total.toLocaleString();
+    document.getElementById("solvedCount").textContent = solvedCount.toLocaleString();
+    document.getElementById("pendingCount").textContent = pending.toLocaleString();
+    document.getElementById("completionCount").textContent = `${percentage}%`;
+    document.getElementById("ringPercentage").textContent = `${percentage}%`;
+    document.getElementById("legendSolved").textContent = solvedCount.toLocaleString();
+    document.getElementById("legendPending").textContent = pending.toLocaleString();
+    const ring = document.getElementById("progressRing");
+    ring.style.background = `conic-gradient(var(--green) ${percentage}%, var(--border) ${percentage}% 100%)`;
+    ring.setAttribute("aria-label", `${percentage}% completed`);
+
+    const sourceRows = SOURCE_STATS.rowCount;
+    const repeatedRows = SOURCE_STATS.repeatedRows;
+    document.getElementById("sourceNote").textContent = `${sourceRows.toLocaleString()} original rows are retained. ${repeatedRows} rows repeat a URL from elsewhere in the source; repeats are labeled in the problem list.`;
+    // Platform summary removed
+    // Topic progress removed
+  }
+
+  const ACTIVITY_KEY = "dsa-sheet-activity-v1";
+
+  function loadActivity() {
+    try {
+      return JSON.parse(localStorage.getItem(ACTIVITY_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function localDateKey(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function recordActivity(delta) {
+    const activity = loadActivity();
+    const today = localDateKey(new Date());
+    const next = Math.max(0, (activity[today] || 0) + delta);
+    if (next === 0) delete activity[today];
+    else activity[today] = next;
+    try {
+      localStorage.setItem(ACTIVITY_KEY, JSON.stringify(activity));
+    } catch {}
+    if (state.view === "activity") renderActivity();
+  }
+
+  function renderActivity() {
+    const grid = document.getElementById("activityGrid");
+    const statsEl = document.getElementById("activityStats");
+    if (!grid) return;
+
+    const activity = loadActivity();
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    // Start 52 weeks ago on Sunday
+    const start = new Date(today);
+    start.setDate(start.getDate() - 364 - start.getDay());
+
+    const cells = [];
+    let activeDays = 0;
+    const cursor = new Date(start);
+    while (cursor <= today) {
+      const key = localDateKey(cursor);
+      const count = activity[key] || 0;
+      if (count > 0) activeDays++;
+      const level = count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : count <= 6 ? 3 : 4;
+      cells.push(`<span class="activity-cell level-${level}" title="${key}: ${count} solved"></span>`);
+      cursor.setDate(cursor.getDate() + 1);
+    }
+    grid.innerHTML = cells.join("");
+
+    if (statsEl) {
+      statsEl.innerHTML = `<span><strong>${solved.size}</strong> total solved</span><span><strong>${activeDays}</strong> active days</span>`;
+    }
+  }
+
+  function renderAll() {
+    renderDashboard();
+    renderProblemRows();
+    document.querySelectorAll(".nav-link[data-view]").forEach((link) => {
+      link.classList.toggle("is-active", link.dataset.view === state.view);
+    });
+    document.querySelectorAll(".category-link").forEach((link) => {
+      link.classList.toggle("is-active", link.dataset.category === state.category && state.view === "problems");
+    });
+    elements.dashboardView.classList.toggle("is-hidden", state.view !== "dashboard");
+    elements.problemsView.classList.toggle("is-hidden", state.view !== "problems");
+    if (elements.activityView) elements.activityView.classList.toggle("is-hidden", state.view !== "activity");
+    elements.breadcrumbCurrent.textContent = state.view === "dashboard" ? "Overview" : state.view === "activity" ? "Activity" : state.category || "All problems";
+    if (state.view === "activity") renderActivity();
+  }
+
+  function showProblems(category) {
+    state.view = "problems";
+    state.category = category || "";
+    state.page = 1;
+    elements.categoryFilter.value = state.category;
+    renderAll();
+    closeSidebar();
+  }
+
+  function closeSidebar() {
+    elements.sidebar.classList.remove("is-open");
+    elements.sidebarBackdrop.classList.remove("is-visible");
+    elements.sidebarToggle.setAttribute("aria-expanded", "false");
+  }
+
+  function clearFilters() {
+    state.query = "";
+    state.category = "";
+    state.difficulty = "";
+    state.platform = "";
+    state.solvedOnly = false;
+    state.page = 1;
+    elements.globalSearch.value = "";
+    elements.categoryFilter.value = "";
+    elements.difficultyFilter.value = "";
+    elements.platformFilter.value = "";
+    elements.solvedFilter.checked = false;
+    renderAll();
+  }
+
+  function bindEvents() {
+    document.querySelectorAll(".nav-link[data-view]").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.view = button.dataset.view;
+        if (state.view === "problems") state.category = "";
+        state.page = 1;
+        elements.categoryFilter.value = state.category;
+        renderAll();
+        closeSidebar();
+      });
+    });
+
+    elements.categoryNav.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-category]");
+      if (button) showProblems(button.dataset.category);
+    });
+    const topicProgressEl = document.getElementById("topicProgress");
+    if (topicProgressEl) {
+      topicProgressEl.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-category]");
+        if (button) showProblems(button.dataset.category);
+      });
+    }
+    const viewAllTopicsEl = document.getElementById("viewAllTopics");
+    if (viewAllTopicsEl) {
+      viewAllTopicsEl.addEventListener("click", () => showProblems(""));
+    }
+    document.getElementById("continueButton").addEventListener("click", () => showProblems(""));
+
+    elements.globalSearch.addEventListener("input", () => {
+      state.query = elements.globalSearch.value;
+      state.page = 1;
+      if (state.view !== "problems") {
+        state.view = "problems";
+        renderAll();
+      } else {
+        renderProblemRows();
+      }
+    });
+    elements.categoryFilter.addEventListener("change", () => {
+      state.category = elements.categoryFilter.value;
+      state.page = 1;
+      renderAll();
+    });
+    elements.difficultyFilter.addEventListener("change", () => {
+      state.difficulty = elements.difficultyFilter.value;
+      state.page = 1;
+      renderProblemRows();
+    });
+    elements.platformFilter.addEventListener("change", () => {
+      state.platform = elements.platformFilter.value;
+      state.page = 1;
+      renderProblemRows();
+    });
+    elements.solvedFilter.addEventListener("change", () => {
+      state.solvedOnly = elements.solvedFilter.checked;
+      state.page = 1;
+      renderProblemRows();
+    });
+
+    elements.problemRows.addEventListener("change", (event) => {
+      const checkbox = event.target.closest(".problem-checkbox");
+      if (!checkbox) return;
+      const sourceRow = Number(checkbox.dataset.row);
+      if (checkbox.checked) solved.add(sourceRow);
+      else solved.delete(sourceRow);
+      recordActivity(checkbox.checked ? 1 : -1);
+      writeStoredValue(PROGRESS_KEY, JSON.stringify([...solved]));
+      renderAll();
+    });
+
+    elements.previousPage.addEventListener("click", () => {
+      if (state.page > 1) {
+        state.page -= 1;
+        renderProblemRows();
+      }
+    });
+    elements.nextPage.addEventListener("click", () => {
+      if (state.page < Math.ceil(currentProblems().length / PAGE_SIZE)) {
+        state.page += 1;
+        renderProblemRows();
+      }
+    });
+    document.getElementById("clearFilters").addEventListener("click", clearFilters);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const currentTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      setTheme(currentTheme === "dark" ? "light" : "dark", true);
+    });
+
+    elements.sidebarToggle.addEventListener("click", () => {
+      const open = !elements.sidebar.classList.contains("is-open");
+      elements.sidebar.classList.toggle("is-open", open);
+      elements.sidebarBackdrop.classList.toggle("is-visible", open);
+      elements.sidebarToggle.setAttribute("aria-expanded", String(open));
+    });
+    elements.sidebarBackdrop.addEventListener("click", closeSidebar);
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 680) closeSidebar();
+    });
+    window.addEventListener("keydown", (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        elements.globalSearch.focus();
+      }
+      if (event.key === "Escape") closeSidebar();
+    });
+  }
+
+  loadProgress();
+  loadTheme();
+  renderCategoryNavigation();
+  renderPlatformFilters();
+  bindEvents();
+  renderAll();
+})();
+
+</script>
+  </body>
+</html>
+
