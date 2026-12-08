@@ -43,7 +43,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .scroll{min-width:0;flex:1}
 li input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:#30a14e}
 li label{word-break:break-word}
-@media (max-width:480px){body{padding:12px}h1{font-size:1.4rem}button,select{min-height:40px}li button{padding:6px 10px;min-height:36px}.row{gap:8px}.legend{font-size:11px}}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.stat{background:#f6f8fa;border:1px solid #d5d9de;border-radius:6px;padding:6px 12px;font-size:13px;color:#4b5563;line-height:1.4}
+.stat strong{color:#111;font-weight:600}
+@media (max-width:480px){body{padding:12px}h1{font-size:1.4rem}button,select{min-height:40px}li button{padding:6px 10px;min-height:36px}.row{gap:8px}.legend{font-size:11px}.stats{gap:6px}.stat{flex:1 1 auto;text-align:center;font-size:12px;padding:6px 8px}}
 li{display:flex;gap:8px;align-items:center;margin:6px 0}
 li label{flex:1}
 </style>
@@ -55,7 +58,7 @@ li label{flex:1}
   <b id="head"></b>
   <select id="yr" aria-label="Period"></select>
 </div>
-<p id="stats"></p>
+<div id="stats" class="stats" aria-live="polite"></div>
 <div class="wrap">
   <div class="days"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span></span></div>
   <div class="scroll" id="scroll">
@@ -142,7 +145,7 @@ function renderGraph(){
   var cs=0,x=new Date(now);if(!S.log[key(x)])x.setDate(x.getDate()-1);
   while(S.log[key(x)]){cs++;x.setDate(x.getDate()-1);}
   $("head").textContent=total+(total===1?" task":" tasks")+" completed "+(view==="last"?"in the last 12 months":"in "+view);
-  $("stats").textContent="Active days: "+active+" · Max streak: "+max+" days · Current streak: "+cs+" days";
+  $("stats").innerHTML='<span class="stat">Active days: <strong>'+active+'</strong></span><span class="stat"><span aria-hidden="true">🔥</span> Max streak: <strong>'+max+'</strong></span><span class="stat"><span aria-hidden="true">🔥</span> Current streak: <strong>'+cs+'</strong></span>';
   var sc=$("scroll");sc.scrollLeft=view==="last"||+view===now.getFullYear()?sc.scrollWidth:0;
   lastPop=null;
 }
