@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Todo with Activity Graph</title>
+<meta name="claude:search" content="A plain todo list with a Codeforces style submission heatmap. Checking a task adds to that day's square in a year-long grid with month labels, a year selector, active days and streak stats. Also called a contribution graph or habit tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--l0:#ebedf0;--l1:#9be9a8;--l2:#40c463;--l3:#30a14e;--l4:#216e39;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{background:#fff;color:#000}
+body,button,input,select{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{margin:0 auto;max-width:900px;padding:16px}
+*{scrollbar-width:thin;scrollbar-color:#c4cad2 transparent}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:#c4cad2;border-radius:999px;border:3px solid #fff}
+*::-webkit-scrollbar-thumb:hover{background:#9aa3ad}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.wrap{display:flex;gap:6px}
+.days{display:grid;grid-template-rows:repeat(7,12px);gap:3px;margin-top:17px;font-size:10px;line-height:12px}
+.scroll{overflow-x:auto;padding-bottom:6px}
+.months{display:grid;grid-auto-flow:column;grid-auto-columns:12px;gap:3px;height:14px;font-size:10px;line-height:14px;margin-bottom:3px;width:max-content}
+.months span{white-space:nowrap}
+.grid{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:3px;width:max-content}
+.c{width:12px;height:12px;background:var(--l0)}
+.c[data-l="1"]{background:var(--l1)}.c[data-l="2"]{background:var(--l2)}.c[data-l="3"]{background:var(--l3)}.c[data-l="4"]{background:var(--l4)}
+.legend{display:flex;gap:3px;align-items:center;font-size:12px}
+.legend .c{display:inline-block}
+ul{list-style:none;padding:0}
+input[type=text]{background:#eceef1;color:#000;border:1px solid #d5d9de;border-radius:6px;padding:8px 10px}
+input[type=text]::placeholder{color:#6b7280}
+form{display:flex;gap:8px;margin:12px 0}
+form input{flex:1;min-width:0;font-size:16px}
+button,select{font-size:14px;padding:8px 14px;border:1px solid #d5d9de;border-radius:6px;background:#f3f4f6;color:#111;cursor:pointer}
+button:hover{background:#e5e7eb}
+button.add{background:#30a14e;border-color:#30a14e;color:#fff;font-weight:600;padding:8px 22px}
+button.add:hover{background:#216e39}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #30a14e;outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.bar #clr{margin-left:auto}
+.scroll{min-width:0;flex:1}
+li input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:#30a14e}
+li label{word-break:break-word}
+@media (max-width:480px){body{padding:12px}h1{font-size:1.4rem}button,select{min-height:40px}li button{padding:6px 10px;min-height:36px}.row{gap:8px}.legend{font-size:11px}}
+li{display:flex;gap:8px;align-items:center;margin:6px 0}
+li label{flex:1}
+</style>
+</head>
+<body>
+<h1>Todo</h1>
+
+<div class="row">
+  <b id="head"></b>
+  <select id="yr" aria-label="Period"></select>
+</div>
+<p id="stats"></p>
+<div class="wrap">
+  <div class="days"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span></span></div>
+  <div class="scroll" id="scroll">
+    <div class="months" id="months"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+<div class="row">
+  <span id="tip">Hover or tap a square to see its day.</span>
+  <span class="legend">Less <span class="c"></span><span class="c" data-l="1"></span><span class="c" data-l="2"></span><span class="c" data-l="3"></span><span class="c" data-l="4"></span> More</span>
+</div>
+
+<hr>
+<form id="f">
+  <input type="text" id="in" placeholder="Add a task" maxlength="200" autocomplete="off" aria-label="New task">
+  <button type="submit" class="add">Add</button>
+</form>
+<p class="bar">
+  <button data-f="all">All</button>
+  <button data-f="active">Active</button>
+  <button data-f="done">Done</button>
+  <button id="clr">Clear done</button>
+</p>
+<ul id="list"></ul>
+
+<script>
+(function(){
+var KEY="todo-activity-v1",S={tasks:[],log:{}},filter="all",view="last",lastPop=null;
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.tasks&&p.log)S=p;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function lvl(n){return n<=0?0:n===1?1:n<=3?2:n<=5?3:4;}
+function $(i){return document.getElementById(i);}
+var fmt=new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"});
+function bump(k,d){var n=(S.log[k]||0)+d;if(n<=0)delete S.log[k];else S.log[k]=n;}
+
+function toggle(id){
+  var t=S.tasks.find(function(x){return x.id===id;});if(!t)return;
+  if(!t.done){t.done=true;t.date=key(new Date());bump(t.date,1);lastPop=t.date;}
+  else{t.done=false;bump(t.date,-1);t.date=null;}
+  save();render();
+}
+
+function renderYears(){
+  var now=new Date(),ys={};ys[now.getFullYear()]=1;
+  Object.keys(S.log).forEach(function(k){ys[k.slice(0,4)]=1;});
+  var sel=$("yr");sel.innerHTML="";
+  var o=document.createElement("option");o.value="last";o.textContent="Last 12 months";sel.appendChild(o);
+  Object.keys(ys).sort().reverse().forEach(function(y){var e=document.createElement("option");e.value=y;e.textContent=y;sel.appendChild(e);});
+  sel.value=view;
+}
+
+function renderGraph(){
+  var g=$("grid"),m=$("months");g.innerHTML="";m.innerHTML="";
+  var now=new Date();now.setHours(0,0,0,0);
+  var start,end;
+  if(view==="last"){end=new Date(now);start=new Date(now);start.setDate(start.getDate()-364);}
+  else{start=new Date(+view,0,1);end=new Date(+view,11,31);}
+  var gs=new Date(start);gs.setDate(gs.getDate()-((gs.getDay()+6)%7));
+  var cur=new Date(gs),col=0,lastM=-1,lastCol=-9,total=0,active=0,run=0,max=0,tk=key(now);
+  while(cur<=end){
+    var w=document.createElement("div");
+    // one cell per day, column-major (Mon..Sun)
+    for(var i=0;i<7;i++){
+      var d=new Date(cur);d.setDate(cur.getDate()+i);
+      var c=document.createElement("div");c.className="c";
+      if(d<start||d>end||d>now){c.style.visibility="hidden";g.appendChild(c);if(d>now&&d<=end)run=0;continue;}
+      var k=key(d),n=S.log[k]||0;
+      c.dataset.l=lvl(n);total+=n;
+      if(n){active++;run++;if(run>max)max=run;}else run=0;
+      var label=n+(n===1?" task":" tasks")+" on "+fmt.format(d);
+      c.title=label;
+      c.addEventListener("mouseenter",(function(l){return function(){$("tip").textContent=l;};})(label));
+      c.addEventListener("click",(function(l){return function(){$("tip").textContent=l;};})(label));
+      g.appendChild(c);
+    }
+    var first=new Date(cur);first.setDate(cur.getDate()+6);
+    var sp=document.createElement("span");
+    if(first.getMonth()!==lastM&&col-lastCol>=3){sp.textContent=first.toLocaleString(undefined,{month:"short"});lastCol=col;}
+    lastM=first.getMonth();
+    m.appendChild(sp);
+    cur.setDate(cur.getDate()+7);col++;
+  }
+  var cs=0,x=new Date(now);if(!S.log[key(x)])x.setDate(x.getDate()-1);
+  while(S.log[key(x)]){cs++;x.setDate(x.getDate()-1);}
+  $("head").textContent=total+(total===1?" task":" tasks")+" completed "+(view==="last"?"in the last 12 months":"in "+view);
+  $("stats").textContent="Active days: "+active+" · Max streak: "+max+" days · Current streak: "+cs+" days";
+  var sc=$("scroll");sc.scrollLeft=view==="last"||+view===now.getFullYear()?sc.scrollWidth:0;
+  lastPop=null;
+}
+
+function renderList(){
+  var ul=$("list");ul.innerHTML="";
+  var items=S.tasks.filter(function(t){return filter==="all"||(filter==="done"?t.done:!t.done);});
+  if(!items.length){var e=document.createElement("li");e.textContent=S.tasks.length?"Nothing in this view.":"No tasks yet. Add one above.";ul.appendChild(e);}
+  items.forEach(function(t){
+    var li=document.createElement("li");
+    var cb=document.createElement("input");cb.type="checkbox";cb.checked=t.done;cb.id="t"+t.id;
+    cb.addEventListener("change",function(){toggle(t.id);});
+    var lb=document.createElement("label");lb.htmlFor=cb.id;lb.textContent=t.text;
+    if(t.done)lb.style.textDecoration="line-through";
+    var del=document.createElement("button");del.type="button";del.textContent="Delete";
+    del.addEventListener("click",function(){
+      if(t.done)bump(t.date,-1);
+      S.tasks=S.tasks.filter(function(y){return y.id!==t.id;});save();render();
+    });
+    li.appendChild(cb);li.appendChild(lb);li.appendChild(del);ul.appendChild(li);
+  });
+}
+
+function render(){renderYears();renderGraph();renderList();}
+$("yr").addEventListener("change",function(){view=this.value;renderGraph();});
+$("f").addEventListener("submit",function(ev){
+  ev.preventDefault();var v=$("in").value.trim();if(!v)return;
+  S.tasks.unshift({id:Date.now()+Math.floor(Math.random()*1000),text:v,done:false,date:null});
+  $("in").value="";save();render();
+});
+document.querySelectorAll("[data-f]").forEach(function(b){b.addEventListener("click",function(){filter=b.dataset.f;renderList();});});
+$("clr").addEventListener("click",function(){S.tasks=S.tasks.filter(function(t){return !t.done;});save();render();});
+render();
+})();
+</script>
+</body>
+</html>
