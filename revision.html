@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>Revision list | DSA Hell</title>
+  <style>
+    :root{--ink:#151b24;--muted:#8590a0;--line:#dfe3e9;--page:#f5f6f8;--accent:#22c55e}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 Inter,"Segoe UI",Arial,sans-serif}
+    .wrap{max-width:1200px;margin:0 auto;padding:30px 24px 54px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:11px}
+    .mark{width:39px;height:39px;border:1px solid #365b42;border-radius:10px;background:#102418;display:grid;place-items:center;color:#86efac}
+    .mark svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .brand b{font-size:14px}
+    .brand small{display:block;color:var(--muted);font-size:11px}
+    .back{width:39px;height:39px;display:grid;place-items:center;border:1px solid #d5dbe3;border-radius:8px;background:#fff;color:#596574;text-decoration:none}
+    .back:hover{border-color:#365b42;background:#101813;color:var(--accent)}
+    .back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+    h1{font-size:25px;line-height:1.2;margin:0 0 4px;letter-spacing:-.5px}
+    .heading p{margin:0;color:#788493;font-size:13px}
+    .count{min-width:34px;padding:4px 10px;border-radius:99px;background:#102418;color:var(--accent);font-weight:700;text-align:center}
+    .panel{border:1px solid #e2e4ea;border-radius:14px;background:#fff;box-shadow:0 8px 28px rgba(31,38,51,.04);overflow:hidden}
+    .table-scroll{overflow:auto}
+    table{width:100%;min-width:700px;border-collapse:collapse}
+    thead{background:#f7f8fa}
+    th{height:40px;padding:0 14px;text-align:left;border-bottom:1px solid var(--line);color:#929baa;font:600 10px Consolas,"SFMono-Regular",monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+    td{height:54px;padding:8px 14px;border-bottom:1px solid #e8ebef;vertical-align:middle}
+    tbody tr:last-child td{border-bottom:0}
+    .problem-link{color:#1c2632;font-weight:600;text-decoration:none}
+    .problem-link:hover{color:var(--accent);text-decoration:none}
+    .context{color:#687484;font-size:12px}
+    .difficulty{display:inline-block;min-width:72px;padding:4px 9px;border-radius:5px;text-align:center;font-size:12px;font-weight:650}
+    .difficulty.easy{background:#eaf6ef;color:#118348}
+    .difficulty.medium{background:#fcf2e6;color:#c77410}
+    .difficulty.hard{background:#f9ecec;color:#bb4644}
+    .platform-link{height:30px;width:34px;display:inline-grid;place-items:center;border-radius:6px;border:1px solid transparent;text-decoration:none}
+    .platform-link:hover{background:#101813;border-color:#365b42}
+    .platform-icon{height:20px;width:20px;object-fit:contain}
+    .platform-fallback{width:21px;height:21px;border-radius:5px;display:none;place-items:center;background:#edf0f4;color:#55616e;font-size:8px;font-weight:800;letter-spacing:-.2px}
+    .revision{width:31px;height:31px;border:0;background:transparent;color:var(--accent);border-radius:5px;display:grid;place-items:center;margin:auto;cursor:pointer}
+    .revision:hover{background:#112219;color:#4ade80}
+    .revision:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .revision svg{width:19px;height:19px;fill:currentColor;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .empty{padding:28px 16px;color:var(--muted);text-align:center}
+    [hidden]{display:none!important}
+    @media(max-width:600px){.wrap{padding:20px 12px 35px}header{margin-bottom:18px}.heading{align-items:flex-start}}
+    :root{--ink:#f0f3f1;--muted:#9ca6a1;--line:#262c29;--page:#080a09;--accent:#22c55e;color-scheme:dark}
+    body{background:radial-gradient(ellipse at 50% 0%,#0d1911 0,#080a09 42%);color:var(--ink)}
+    .wrap{max-width:1120px;padding-top:24px}
+    header{padding-bottom:14px;border-bottom:1px solid #252b27}
+    .mark{border-color:#20c761;background:#16a34a;color:#06110a}
+    .brand b{color:#f4f6f5}
+    .brand small{color:#98a29d}
+    .back{border-color:#292f2c;background:#0d100f;color:#dfe6e2}
+    .back:hover{border-color:#3a704b;background:#101813;color:#4ade80}
+    .heading p{color:#9ca6a1}
+    .count{background:#102418;color:#4ade80}
+    .panel{border-color:#242a27;background:#0d100f;box-shadow:0 12px 36px rgba(0,0,0,.2)}
+    thead{background:#121614}
+    th{border-color:#282e2b;color:#8f9a94}
+    td{border-color:#222825}
+    .problem-link{color:#f0f3f1;text-decoration:none}
+    .problem-link:hover{color:#4ade80;text-decoration:none}
+    .context{color:#a1aaa5}
+    .difficulty.easy{background:#10271a;color:#4ade80}
+    .difficulty.medium{background:#2b2110;color:#fbbf24}
+    .difficulty.hard{background:#2b1517;color:#fb7185}
+    .platform-link:hover{border-color:#365b42;background:#101813}
+    .platform-fallback{background:#1b2820;color:#86efac}
+    .revision{color:#4ade80}
+    .revision:hover{background:#112219;color:#86efac}
+    .empty{color:#9ca6a1}
+    @media(max-width:600px){.wrap{padding:18px 14px 35px}header{margin-bottom:22px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <span class="mark" aria-label="DSA Hell icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M12 7 5.5 18l6.5 11M24 7l6.5 11L24 29"/><path d="M12.5 18h11M18 12.5v11"/><circle cx="18" cy="18" r="3.1"/></svg></span>
+        <span><b>DSA Hell</b><small>Data Structures &amp; Algorithms</small></span>
+      </div>
+      <a class="back" href="index.html" title="Back to tracker" aria-label="Back to tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+    </header>
+    <section aria-labelledby="revisionHeading">
+      <div class="heading">
+        <div>
+          <h1 id="revisionHeading">Revision list</h1>
+          <p>Problems you marked to revisit.</p>
+        </div>
+        <span class="count" id="revisionCount">0</span>
+      </div>
+      <div class="panel">
+        <div class="table-scroll">
+          <table id="revisionTable" hidden>
+            <thead>
+              <tr><th>Problem</th><th>Topic / submodule</th><th>Difficulty</th><th>Platform</th><th>Revision</th></tr>
+            </thead>
+            <tbody id="revisionProblems"></tbody>
+          </table>
+          <p class="empty" id="emptyState">No problems marked for revision yet.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="data.js"></script>
+  <script>
+    const D=window.DSA_DATA,KEY='dsa-progress-sheet-v1';
+    function readProgress(){try{const stored=JSON.parse(localStorage.getItem(KEY)||'{}'),result={};for(const[id,value]of Object.entries(stored))result[id]=typeof value==='string'?{status:value,revision:false}:{status:value.status||'Not Started',revision:!!value.revision};return result}catch{return{}}}
+    let progress=readProgress();
+    function save(){localStorage.setItem(KEY,JSON.stringify(progress))}
+    function hostInfo(host){if(host.includes('leetcode'))return['LC','https://assets.leetcode.com/static_assets/public/icons/favicon.ico','LeetCode'];if(host.includes('geeksforgeeks'))return['GFG','https://media.geeksforgeeks.org/wp-content/cdn-uploads/gfg_200X200.png','GeeksforGeeks'];if(host.includes('codeforces'))return['CF','data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="9" width="5" height="13" rx="1.5" fill="#f5b400"/><rect x="9.5" y="2" width="5" height="20" rx="1.5" fill="#1f8acb"/><rect x="17" y="6" width="5" height="16" rx="1.5" fill="#ef404a"/></svg>'),'Codeforces'];if(host.includes('atcoder'))return['AT','https://atcoder.jp/favicon.ico','AtCoder'];if(host.includes('cses'))return['CS','https://cses.fi/favicon.ico','CSES'];if(host.includes('spoj'))return['SP','https://www.spoj.com/favicon.ico','SPOJ'];return[host.slice(0,2).toUpperCase(),'https://'+host+'/favicon.ico',host]}
+    function render(){
+      const problems=D.problems.filter(problem=>progress[problem.id]?.revision),body=document.getElementById('revisionProblems'),table=document.getElementById('revisionTable'),empty=document.getElementById('emptyState');
+      document.getElementById('revisionCount').textContent=String(problems.length);
+      body.replaceChildren(...problems.map(problem=>{
+        const row=document.createElement('tr'),name=document.createElement('td'),context=document.createElement('td'),difficulty=document.createElement('td'),platform=document.createElement('td'),action=document.createElement('td'),link=document.createElement('a'),badge=document.createElement('span'),platformLink=document.createElement('a'),icon=document.createElement('img'),fallback=document.createElement('span'),button=document.createElement('button'),[abbr,src,label]=hostInfo(problem.platform);
+        link.className='problem-link';link.href=problem.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=problem.title;name.append(link);
+        context.className='context';context.textContent=problem.topic+' / '+problem.submodule;
+        badge.className='difficulty '+problem.difficulty.toLowerCase();badge.textContent=problem.difficulty;difficulty.append(badge);
+        platformLink.className='platform-link';platformLink.href=problem.url;platformLink.target='_blank';platformLink.rel='noopener noreferrer';platformLink.title='Open on '+label;platformLink.setAttribute('aria-label','Open '+problem.title+' on '+label);
+        icon.className='platform-icon';icon.src=src;icon.alt=label;icon.onerror=()=>{icon.style.display='none';fallback.style.display='grid'};
+        fallback.className='platform-fallback';fallback.textContent=abbr;fallback.setAttribute('aria-hidden','true');platformLink.append(icon,fallback);platform.append(platformLink);
+        button.className='revision';button.type='button';button.title='Remove revision mark';button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','Remove '+problem.title+' from revision list');button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4z"/></svg>';
+        button.onclick=()=>{progress[problem.id]={...progress[problem.id],revision:false};save();render()};action.append(button);
+        row.append(name,context,difficulty,platform,action);return row
+      }));
+      table.hidden=!problems.length;empty.hidden=!!problems.length
+    }
+    window.addEventListener('storage',event=>{if(event.key===KEY){progress=readProgress();render()}});
+    render();
+  </script>
+</body>
+</html>
