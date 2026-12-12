@@ -26,8 +26,20 @@
       <p class="access-message" role="status" aria-live="polite"></p>
       <small>First time? Your account is created when you continue.</small>
     </form>`;
+  function showBlankScreen(durationMs) {
+    const blank = document.createElement('div');
+    blank.style.cssText = 'position:fixed;inset:0;z-index:10001;background:#080a09';
+    document.body.append(blank);
+    if (durationMs) {
+      setTimeout(() => blank.remove(), durationMs);
+    }
+    return blank;
+  }
+
   if (!token) {
     document.body.append(overlay);
+  } else {
+    showBlankScreen(2000);
   }
 
   const style = document.createElement('style');
@@ -246,11 +258,10 @@
         method: 'POST',
         body: JSON.stringify({ name, password }),
       });
-      for (let s = 5; s >= 1; s -= 1) {
-        button.textContent = `Entering in ${s}...`;
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-      }
+      const blank = showBlankScreen();
+      await new Promise((resolve) => setTimeout(resolve, 2000));
       await establishSession(session, session.created);
+      blank.remove();
     } catch (error) {
       button.disabled = false;
       button.textContent = 'Continue';
