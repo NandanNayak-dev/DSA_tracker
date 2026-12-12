@@ -241,7 +241,7 @@
     const password = form.elements.password.value;
     button.disabled = true;
     button.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span>';
-    setMessage('Connecting securely…');
+    setMessage('');
     try {
       const session = await request('/api/auth/access', {
         method: 'POST',
