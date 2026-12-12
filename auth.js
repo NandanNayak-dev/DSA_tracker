@@ -26,10 +26,9 @@
       <p class="access-message" role="status" aria-live="polite"></p>
       <small>First time? Your account is created when you continue.</small>
     </form>`;
-  if (token) {
-    overlay.style.display = 'none';
+  if (!token) {
+    document.body.append(overlay);
   }
-  document.body.append(overlay);
 
   const style = document.createElement('style');
   style.textContent = `
