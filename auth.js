@@ -246,6 +246,10 @@
         method: 'POST',
         body: JSON.stringify({ name, password }),
       });
+      for (let s = 5; s >= 1; s -= 1) {
+        button.textContent = `Entering in ${s}...`;
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+      }
       await establishSession(session, session.created);
     } catch (error) {
       button.disabled = false;
