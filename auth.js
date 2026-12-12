@@ -26,12 +26,18 @@
       <p class="access-message" role="status" aria-live="polite"></p>
       <small>First time? Your account is created when you continue.</small>
     </form>`;
+  if (token) {
+    overlay.style.display = 'none';
+  }
   document.body.append(overlay);
 
   const style = document.createElement('style');
   style.textContent = `
     .access-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(5,8,6,.94);color:#f0f3f1;font:14px/1.5 "Segoe UI",Arial,sans-serif}
     .access-card{width:min(100%,390px);padding:28px;border:1px solid #29332d;border-radius:16px;background:#0d100f;box-shadow:0 20px 70px #0008}
+    .access-card button[type="submit"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
+    .btn-spinner{width:18px;height:18px;border:2.5px solid rgba(6,17,10,.25);border-top-color:#06110a;border-radius:50%;animation:btn-spin .7s linear infinite}
+    @keyframes btn-spin{to{transform:rotate(360deg)}}
     .access-card h1{margin:0 0 7px;font-size:25px}.access-card p{color:#a3ada7}.access-card label{display:grid;gap:6px;margin:17px 0;color:#dfe6e2;font-weight:600}
     .password-field{position:relative;display:flex;align-items:center}
     .password-field input{width:100%;padding-right:42px}
@@ -234,6 +240,7 @@
     const name = form.elements.name.value.trim();
     const password = form.elements.password.value;
     button.disabled = true;
+    button.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span>';
     setMessage('Connecting securely…');
     try {
       const session = await request('/api/auth/access', {
@@ -242,6 +249,8 @@
       });
       await establishSession(session, session.created);
     } catch (error) {
+      button.disabled = false;
+      button.textContent = 'Continue';
       if (error.status === 401 && token) {
         token = '';
         sessionStorage.removeItem(TOKEN_KEY);
