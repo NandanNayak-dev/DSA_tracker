@@ -193,6 +193,8 @@ app.put('/api/data', authenticate, async (req, res, next) => {
 
 app.use(express.static(__dirname));
 
+app.use(express.static(__dirname));
+
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 app.use((error, req, res, next) => {

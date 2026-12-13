@@ -14,34 +14,38 @@
   let syncRequested = false;
   let statusElement;
 
+  const header = document.querySelector('header.top');
   const overlay = document.createElement('div');
-  overlay.className = 'access-overlay';
+  overlay.className = 'access-inline';
   overlay.innerHTML = `
-    <form class="access-card">
-      <h1>DSA Tracker</h1>
-      <p>Enter your name and password to access your progress.</p>
-      <label>Name<input name="name" autocomplete="username" required minlength="3" maxlength="32"></label>
-      <label>Password<div class="password-field"><input name="password" type="password" inputmode="numeric" pattern="[0-9]{4}" autocomplete="current-password" required minlength="4" maxlength="4" placeholder="4-digit PIN"><button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false" title="Show password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></label>
+    <form class="access-inline-form">
+      <input name="name" placeholder="Name" autocomplete="username" required minlength="3" maxlength="32" aria-label="Name">
+      <div class="password-field">
+        <input name="password" type="password" inputmode="numeric" pattern="[0-9]{4}" autocomplete="current-password" required minlength="4" maxlength="4" placeholder="4-digit PIN" aria-label="4-digit PIN">
+        <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false" title="Show password"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
       <button type="submit">Continue</button>
-      <p class="access-message" role="status" aria-live="polite"></p>
-      <small>First time? Your account is created when you continue.</small>
+      <span class="access-message" role="status" aria-live="polite"></span>
     </form>`;
-  if (!token) {
-    document.body.append(overlay);
+  if (!token && header) {
+    header.append(overlay);
   }
 
   const style = document.createElement('style');
   style.textContent = `
-    .access-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(5,8,6,.94);color:#f0f3f1;font:14px/1.5 "Segoe UI",Arial,sans-serif}
-    .access-card{width:min(100%,390px);padding:28px;border:1px solid #29332d;border-radius:16px;background:#0d100f;box-shadow:0 20px 70px #0008}
-    .access-card button[type="submit"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
-    .btn-spinner{width:18px;height:18px;border:2.5px solid rgba(6,17,10,.25);border-top-color:#06110a;border-radius:50%;animation:btn-spin .7s linear infinite}
-    @keyframes btn-spin{to{transform:rotate(360deg)}}
-    .access-card h1{margin:0 0 7px;font-size:25px}.access-card p{color:#a3ada7}.access-card label{display:grid;gap:6px;margin:17px 0;color:#dfe6e2;font-weight:600}
+    .access-inline{margin-left:auto;display:flex;align-items:center}
+    .access-inline-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .access-inline-form input{height:34px;padding:0 10px;border:1px solid #2e3731;border-radius:8px;background:#141916;color:#f0f3f1;font:13px/1.2 "Segoe UI",Arial,sans-serif;width:120px}
+    .access-inline-form input:focus{outline:none;border-color:#22c55e}
     .password-field{position:relative;display:flex;align-items:center}
-    .password-field input{width:100%;padding-right:42px}
-    .access-card .password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:28px;height:28px;min-width:0;padding:0;margin:0;border:0;border-radius:6px;background:transparent;color:#a3ada7;cursor:pointer}
-    .access-card .password-toggle:hover{color:#f0f3f1;background:rgba(255,255,255,.08)}
+    .password-field input{width:110px;padding-right:32px}
+    .access-inline-form .password-toggle{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:24px;height:24px;min-width:0;padding:0;margin:0;border:0;border-radius:6px;background:transparent;color:#a3ada7;cursor:pointer}
+    .access-inline-form .password-toggle:hover{color:#f0f3f1;background:rgba(255,255,255,.08)}
+    .access-inline-form button[type="submit"]{height:34px;padding:0 14px;border:0;border-radius:8px;background:#22c55e;color:#06110a;font:13px/1 "Segoe UI",Arial,sans-serif;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+    .access-inline-form button[type="submit"]:hover{background:#16a34a}
+    .btn-spinner{width:14px;height:14px;border:2px solid rgba(6,17,10,.25);border-top-color:#06110a;border-radius:50%;animation:btn-spin .7s linear infinite}
+    @keyframes btn-spin{to{transform:rotate(360deg)}}
+    .access-inline-form .access-message{color:#fb7185;font-size:12px}
     .access-card input{height:44px;padding:0 12px;border:1px solid #39433d;border-radius:8px;background:#111613;color:#f0f3f1;font:inherit}
     .access-card button{width:100%;height:44px;margin-top:8px;border:0;border-radius:8px;background:#22c55e;color:#07110a;font:700 14px/1 "Segoe UI",Arial,sans-serif;cursor:pointer}
     .access-card button:disabled{opacity:.6;cursor:wait}.access-card small{display:block;margin-top:14px;color:#9ca6a1}
